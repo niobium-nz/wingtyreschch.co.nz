@@ -46,13 +46,16 @@
     gtag('config', 'AW-16763935783');
 </script>
 
-<!-- Event snippet for get-direction-website conversion page -->
+<!-- Record the get-direction-website conversion only on a real Directions link click. -->
 <script>
-  gtag('event', 'conversion', {
-      'send_to': 'AW-16763935783/TTCnCPjr-8kaEKe41bk-',
-      'value': 1.0,
-      'currency': 'NZD'
-  });
+    function trackDirectionsClick(event) {
+        if (!event.isTrusted) return;
+        gtag('event', 'conversion', {
+            'send_to': 'AW-16763935783/TTCnCPjr-8kaEKe41bk-',
+            'value': 1.0,
+            'currency': 'NZD'
+        });
+    }
 </script>
 
 <body class="custom-cursor">
@@ -163,6 +166,11 @@
                         <div class="faq-one__accordion karoons-accrodion" data-grp-name="karoons-accrodion">
                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5784.892008036597!2d172.5396196775229!3d-43.534744071108186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d31f54245d72185%3A0xadacbfb4fc607383!2s31%20Buchanans%20Road%2C%20Hei%20Hei%2C%20Christchurch%208042!5e0!3m2!1sen!2snz!4v1728278806816!5m2!1sen!2snz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
+                        <p class="text-center mt-3 mb-0">
+                            <a class="karoons-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=31%20Buchanans%20Road%2C%20Hei%20Hei%2C%20Christchurch%208042%2C%20New%20Zealand" target="_blank" rel="noopener" onclick="trackDirectionsClick(event)" onauxclick="if (event.button === 1) trackDirectionsClick(event)">
+                                <span>Get Directions</span>
+                            </a>
+                        </p>
                     </div><!-- /.col-lg-6 -->
                 </div><!-- /.row -->
             </div><!-- /.container -->
